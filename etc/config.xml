@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © CreateswowTech. All rights reserved.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <createswowtech_productfeed>
+            <general>
+                <enabled>1</enabled>
+            </general>
+            <generation>
+                <batch_size>500</batch_size>
+            </generation>
+            <security>
+                <default_access_mode>public</default_access_mode>
+            </security>
+            <ai>
+                <enabled>0</enabled>
+                <api_key/>
+                <model>gpt-4o-mini</model>
+                <temperature>0.4</temperature>
+                <max_tokens>500</max_tokens>
+            </ai>
+            <currency>
+                <default_currency/>
+            </currency>
+            <advanced>
+                <google_content_api>0</google_content_api>
+                <amazon_sp_api>0</amazon_sp_api>
+            </advanced>
+        </createswowtech_productfeed>
+    </default>
+</config>

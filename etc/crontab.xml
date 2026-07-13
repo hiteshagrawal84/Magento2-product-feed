@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © CreateswowTech. All rights reserved.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="createswowtech_productfeed">
+        <job name="createswowtech_productfeed_generate_scheduled"
+             instance="CreateswowTech\ProductFeed\Cron\GenerateScheduledFeeds"
+             method="execute">
+            <schedule>*/15 * * * *</schedule>
+        </job>
+    </group>
+</config>

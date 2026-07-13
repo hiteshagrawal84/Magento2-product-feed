@@ -1,0 +1,78 @@
+<?php
+/**
+ * Copyright © CreateswowTech. All rights reserved.
+ *
+ * @var \CreateswowTech\ProductFeed\Block\Adminhtml\Dashboard\Stats $block
+ */
+$cards = $block->getStatCards();
+$recent = $block->getRecentFeeds();
+?>
+<div class="cwt-productfeed-dashboard">
+    <div class="cwt-dashboard-header">
+        <h1><?= $block->escapeHtml(__('Product Feed Dashboard')) ?></h1>
+        <p><?= $block->escapeHtml(__('Overview of catalog products, feed health, and recent activity.')) ?></p>
+        <div class="cwt-dashboard-actions">
+            <a class="action-default primary"
+               href="<?= $block->escapeUrl($block->getUrl('createswowtech_productfeed/feed/new')) ?>">
+                <?= $block->escapeHtml(__('Create Feed')) ?>
+            </a>
+            <a class="action-default"
+               href="<?= $block->escapeUrl($block->getUrl('createswowtech_productfeed/feed/index')) ?>">
+                <?= $block->escapeHtml(__('Manage Feeds')) ?>
+            </a>
+        </div>
+    </div>
+
+    <div class="cwt-stat-grid">
+        <?php foreach ($cards as $card): ?>
+            <div class="cwt-stat-card <?= $block->escapeHtmlAttr($card['class']) ?>">
+                <div class="cwt-stat-value"><?= (int)$card['value'] ?></div>
+                <div class="cwt-stat-label"><?= $block->escapeHtml($card['label']) ?></div>
+            </div>
+        <?php endforeach; ?>
+    </div>
+
+    <div class="cwt-panel">
+        <h2><?= $block->escapeHtml(__('Recent Feeds')) ?></h2>
+        <?php if (!$recent): ?>
+            <p><?= $block->escapeHtml(__('No feeds yet. Create your first product feed to get started.')) ?></p>
+        <?php else: ?>
+            <table class="data-grid cwt-table">
+                <thead>
+                <tr>
+                    <th><?= $block->escapeHtml(__('ID')) ?></th>
+                    <th><?= $block->escapeHtml(__('Name')) ?></th>
+                    <th><?= $block->escapeHtml(__('Channel')) ?></th>
+                    <th><?= $block->escapeHtml(__('Status')) ?></th>
+                    <th><?= $block->escapeHtml(__('Products')) ?></th>
+                    <th><?= $block->escapeHtml(__('Last Generated')) ?></th>
+                    <th><?= $block->escapeHtml(__('Actions')) ?></th>
+                </tr>
+                </thead>
+                <tbody>
+                <?php foreach ($recent as $feed): ?>
+                    <tr>
+                        <td><?= (int)$feed->getFeedId() ?></td>
+                        <td><?= $block->escapeHtml((string)$feed->getName()) ?></td>
+                        <td><?= $block->escapeHtml((string)$feed->getChannel()) ?></td>
+                        <td><span class="cwt-badge cwt-badge-<?= $block->escapeHtmlAttr((string)$feed->getStatus()) ?>">
+                            <?= $block->escapeHtml((string)$feed->getStatus()) ?>
+                        </span></td>
+                        <td><?= (int)$feed->getProductCount() ?></td>
+                        <td><?= $block->escapeHtml((string)($feed->getLastGeneratedAt() ?: '—')) ?></td>
+                        <td>
+                            <a href="<?= $block->escapeUrl($block->getUrl('createswowtech_productfeed/feed/edit', ['feed_id' => $feed->getFeedId()])) ?>">
+                                <?= $block->escapeHtml(__('Edit')) ?>
+                            </a>
+                            |
+                            <a href="<?= $block->escapeUrl($block->getUrl('createswowtech_productfeed/feed/generate', ['feed_id' => $feed->getFeedId()])) ?>">
+                                <?= $block->escapeHtml(__('Generate')) ?>
+                            </a>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php endif; ?>
+    </div>
+</div>

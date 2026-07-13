@@ -1,0 +1,169 @@
+/**
+ * Copyright © CreatesWowtech. All rights reserved.
+ * Product Feed Manager admin styles
+ */
+
+.cwt-productfeed-dashboard,
+.cwt-productfeed-mapping,
+.cwt-productfeed-ai,
+.cwt-productfeed-scheduler,
+.cwt-productfeed-analytics {
+    max-width: 1200px;
+}
+
+.cwt-dashboard-header {
+    margin-bottom: 2rem;
+}
+
+.cwt-dashboard-header h1 {
+    margin: 0 0 0.5rem;
+}
+
+.cwt-dashboard-actions {
+    margin-top: 1rem;
+}
+
+.cwt-dashboard-actions .action-default {
+    margin-right: 0.75rem;
+}
+
+.cwt-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.cwt-stat-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.cwt-stat-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.cwt-stat-card {
+    background: #fff;
+    border: 1px solid #d6d6d6;
+    border-left: 4px solid #514943;
+    border-radius: 2px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.cwt-stat-products {
+    border-left-color: #1979c3;
+}
+
+.cwt-stat-active {
+    border-left-color: #006400;
+}
+
+.cwt-stat-errors {
+    border-left-color: #e22626;
+}
+
+.cwt-stat-scheduled {
+    border-left-color: #eb5202;
+}
+
+.cwt-stat-value {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #303030;
+}
+
+.cwt-stat-value-sm {
+    font-size: 1.25rem;
+}
+
+.cwt-stat-label {
+    margin-top: 0.35rem;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.cwt-panel {
+    background: #fff;
+    border: 1px solid #d6d6d6;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.cwt-panel h2 {
+    margin-top: 0;
+}
+
+.cwt-table {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.cwt-table th,
+.cwt-table td {
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #e3e3e3;
+}
+
+.cwt-badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    background: #f5f5f5;
+}
+
+.cwt-badge-active {
+    background: #e5efe5;
+    color: #006400;
+}
+
+.cwt-badge-inactive {
+    background: #f0f0f0;
+    color: #666;
+}
+
+.cwt-badge-error {
+    background: #fde8e8;
+    color: #e22626;
+}
+
+.cwt-badge-generating {
+    background: #fff3e0;
+    color: #eb5202;
+}
+
+.cwt-mapping-status {
+    margin: 1rem 0;
+    min-height: 1.2em;
+    color: #666;
+}
+
+.cwt-mapping-json-wrap {
+    margin-top: 1.5rem;
+}
+
+.cwt-mapping-json-wrap textarea {
+    width: 100%;
+    font-family: Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    margin: 0.5rem 0 0.75rem;
+}
+
+@media (max-width: 960px) {
+    .cwt-stat-grid,
+    .cwt-stat-grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .cwt-stat-grid,
+    .cwt-stat-grid-2,
+    .cwt-stat-grid-3 {
+        grid-template-columns: 1fr;
+    }
+}

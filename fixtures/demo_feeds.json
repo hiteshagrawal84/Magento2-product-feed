@@ -1,0 +1,146 @@
+{
+  "version": "1.0.0",
+  "description": "Demo feed definitions for CreateswowTech_ProductFeed fixtures and QA.",
+  "feeds": [
+    {
+      "name": "Google Merchant US EN",
+      "channel": "google_merchant",
+      "format": "xml",
+      "status": "enabled",
+      "store_id": 1,
+      "filename": "google.xml",
+      "access_mode": "token",
+      "access_token": "demo-google-token-change-me",
+      "schedule": "daily",
+      "currency_code": "USD",
+      "exchange_rate": null,
+      "include_variations": true,
+      "is_ai_optimized": false,
+      "filters": {
+        "status": 1,
+        "visibility": [2, 3, 4],
+        "exclude_out_of_stock": false
+      },
+      "mappings": [
+        {"channel_field": "id", "magento_attribute": "sku", "static_value": null, "transform": null, "sort_order": 0, "is_required": 1},
+        {"channel_field": "title", "magento_attribute": "name", "static_value": null, "transform": null, "sort_order": 1, "is_required": 1},
+        {"channel_field": "description", "magento_attribute": "description", "static_value": null, "transform": "strip_html", "sort_order": 2, "is_required": 1},
+        {"channel_field": "link", "magento_attribute": "product_url", "static_value": null, "transform": null, "sort_order": 3, "is_required": 1},
+        {"channel_field": "image_link", "magento_attribute": "image", "static_value": null, "transform": null, "sort_order": 4, "is_required": 1},
+        {"channel_field": "availability", "magento_attribute": "availability", "static_value": null, "transform": "availability_map", "sort_order": 5, "is_required": 1},
+        {"channel_field": "price", "magento_attribute": "price", "static_value": null, "transform": "price_format", "sort_order": 6, "is_required": 1},
+        {"channel_field": "condition", "magento_attribute": null, "static_value": "new", "transform": null, "sort_order": 7, "is_required": 1},
+        {"channel_field": "brand", "magento_attribute": "manufacturer", "static_value": null, "transform": null, "sort_order": 8, "is_required": 1}
+      ]
+    },
+    {
+      "name": "Meta Facebook Catalog",
+      "channel": "meta_facebook",
+      "format": "csv",
+      "status": "enabled",
+      "store_id": 1,
+      "filename": "meta.csv",
+      "access_mode": "token",
+      "access_token": "demo-meta-token-change-me",
+      "schedule": "hourly",
+      "currency_code": "USD",
+      "exchange_rate": null,
+      "include_variations": true,
+      "is_ai_optimized": true,
+      "filters": {
+        "status": 1,
+        "category_ids": [2, 3]
+      },
+      "mappings": [
+        {"channel_field": "id", "magento_attribute": "sku", "static_value": null, "transform": null, "sort_order": 0, "is_required": 1},
+        {"channel_field": "title", "magento_attribute": "name", "static_value": null, "transform": null, "sort_order": 1, "is_required": 1},
+        {"channel_field": "description", "magento_attribute": "description", "static_value": null, "transform": "strip_html", "sort_order": 2, "is_required": 1},
+        {"channel_field": "availability", "magento_attribute": "availability", "static_value": null, "transform": "availability_map", "sort_order": 3, "is_required": 1},
+        {"channel_field": "condition", "magento_attribute": null, "static_value": "new", "transform": null, "sort_order": 4, "is_required": 1},
+        {"channel_field": "price", "magento_attribute": "price", "static_value": null, "transform": "price_format", "sort_order": 5, "is_required": 1},
+        {"channel_field": "link", "magento_attribute": "product_url", "static_value": null, "transform": null, "sort_order": 6, "is_required": 1},
+        {"channel_field": "image_link", "magento_attribute": "image", "static_value": null, "transform": null, "sort_order": 7, "is_required": 1},
+        {"channel_field": "brand", "magento_attribute": "manufacturer", "static_value": null, "transform": null, "sort_order": 8, "is_required": 1}
+      ]
+    },
+    {
+      "name": "Bing Merchant FR",
+      "channel": "bing",
+      "format": "tsv",
+      "status": "enabled",
+      "store_id": 2,
+      "filename": "bing-fr.tsv",
+      "access_mode": "public",
+      "access_token": null,
+      "schedule": "every_6_hours",
+      "currency_code": "EUR",
+      "exchange_rate": 0.92,
+      "include_variations": false,
+      "is_ai_optimized": false,
+      "filters": {
+        "status": 1
+      },
+      "mappings": [
+        {"channel_field": "id", "magento_attribute": "sku", "static_value": null, "transform": null, "sort_order": 0, "is_required": 1},
+        {"channel_field": "title", "magento_attribute": "name", "static_value": null, "transform": null, "sort_order": 1, "is_required": 1},
+        {"channel_field": "description", "magento_attribute": "description", "static_value": null, "transform": "strip_html", "sort_order": 2, "is_required": 1},
+        {"channel_field": "link", "magento_attribute": "product_url", "static_value": null, "transform": null, "sort_order": 3, "is_required": 1},
+        {"channel_field": "image_link", "magento_attribute": "image", "static_value": null, "transform": null, "sort_order": 4, "is_required": 1},
+        {"channel_field": "price", "magento_attribute": "price", "static_value": null, "transform": "price_format", "sort_order": 5, "is_required": 1},
+        {"channel_field": "availability", "magento_attribute": "availability", "static_value": null, "transform": "availability_map", "sort_order": 6, "is_required": 1}
+      ]
+    },
+    {
+      "name": "ChatGPT Shopping JSON",
+      "channel": "chatgpt",
+      "format": "json",
+      "status": "enabled",
+      "store_id": 1,
+      "filename": "chatgpt.json",
+      "access_mode": "token",
+      "access_token": "demo-chatgpt-token-change-me",
+      "schedule": "weekly",
+      "currency_code": "USD",
+      "exchange_rate": null,
+      "include_variations": true,
+      "is_ai_optimized": true,
+      "filters": {
+        "status": 1,
+        "visibility": [4]
+      },
+      "mappings": [
+        {"channel_field": "@type", "magento_attribute": null, "static_value": "Product", "transform": null, "sort_order": 0, "is_required": 1},
+        {"channel_field": "sku", "magento_attribute": "sku", "static_value": null, "transform": null, "sort_order": 1, "is_required": 1},
+        {"channel_field": "name", "magento_attribute": "name", "static_value": null, "transform": null, "sort_order": 2, "is_required": 1},
+        {"channel_field": "description", "magento_attribute": "description", "static_value": null, "transform": "strip_html", "sort_order": 3, "is_required": 1},
+        {"channel_field": "url", "magento_attribute": "product_url", "static_value": null, "transform": null, "sort_order": 4, "is_required": 1},
+        {"channel_field": "image", "magento_attribute": "image", "static_value": null, "transform": null, "sort_order": 5, "is_required": 1},
+        {"channel_field": "offers.@type", "magento_attribute": null, "static_value": "Offer", "transform": null, "sort_order": 6, "is_required": 1},
+        {"channel_field": "offers.price", "magento_attribute": "price", "static_value": null, "transform": null, "sort_order": 7, "is_required": 1},
+        {"channel_field": "offers.priceCurrency", "magento_attribute": null, "static_value": "USD", "transform": null, "sort_order": 8, "is_required": 1},
+        {"channel_field": "offers.availability", "magento_attribute": "availability", "static_value": null, "transform": "availability_map", "sort_order": 9, "is_required": 1}
+      ]
+    },
+    {
+      "name": "Custom Export Manual",
+      "channel": "custom",
+      "format": "csv",
+      "status": "disabled",
+      "store_id": 1,
+      "filename": "custom-export.csv",
+      "access_mode": "token",
+      "access_token": "demo-custom-token-change-me",
+      "schedule": "manual",
+      "currency_code": null,
+      "exchange_rate": null,
+      "include_variations": false,
+      "is_ai_optimized": false,
+      "filters": {},
+      "mappings": [
+        {"channel_field": "id", "magento_attribute": "sku", "static_value": null, "transform": "uppercase", "sort_order": 0, "is_required": 1},
+        {"channel_field": "title", "magento_attribute": "name", "static_value": null, "transform": "lowercase", "sort_order": 1, "is_required": 1},
+        {"channel_field": "price", "magento_attribute": "price", "static_value": null, "transform": "price_format", "sort_order": 2, "is_required": 0}
+      ]
+    }
+  ]
+}

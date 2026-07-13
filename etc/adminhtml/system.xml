@@ -1,0 +1,118 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © CreateswowTech. All rights reserved.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="createswowtech" translate="label" sortOrder="400">
+            <label>CreateswowTech</label>
+        </tab>
+        <section id="createswowtech_productfeed" translate="label" type="text" sortOrder="100"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Product Feed Manager</label>
+            <tab>createswowtech</tab>
+            <resource>CreateswowTech_ProductFeed::config</resource>
+
+            <group id="general" translate="label" type="text" sortOrder="10"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Module</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Disable to pause scheduled feed generation.</comment>
+                </field>
+            </group>
+
+            <group id="generation" translate="label" type="text" sortOrder="20"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Generation</label>
+                <field id="batch_size" translate="label comment" type="text" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Product Batch Size</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                    <comment>Number of products loaded per batch (default 500).</comment>
+                </field>
+            </group>
+
+            <group id="security" translate="label" type="text" sortOrder="30"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Security</label>
+                <field id="default_access_mode" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Default Access Mode</label>
+                    <source_model>CreateswowTech\ProductFeed\Model\Config\Source\AccessMode</source_model>
+                    <comment>Default access mode applied to newly created feeds.</comment>
+                </field>
+                <field id="generate_token" translate="label comment" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Sample Access Token</label>
+                    <frontend_model>CreateswowTech\ProductFeed\Block\Adminhtml\System\Config\GenerateToken</frontend_model>
+                    <comment>Generate a random token to paste into feed Access Token fields.</comment>
+                </field>
+            </group>
+
+            <group id="ai" translate="label" type="text" sortOrder="40"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>AI Optimization</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable AI Optimization</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="api_key" translate="label comment" type="obscure" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>OpenAI API Key</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment>Stored encrypted. Used for title/description/keyword optimization.</comment>
+                </field>
+                <field id="model" translate="label" type="select" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>AI Model</label>
+                    <source_model>CreateswowTech\ProductFeed\Model\Config\Source\AiModel</source_model>
+                </field>
+                <field id="temperature" translate="label comment" type="text" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Temperature</label>
+                    <validate>validate-number</validate>
+                    <comment>Creativity level (0–2). Recommended: 0.3–0.7.</comment>
+                </field>
+                <field id="max_tokens" translate="label" type="text" sortOrder="50"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Max Tokens</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                </field>
+            </group>
+
+            <group id="currency" translate="label" type="text" sortOrder="50"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Currency</label>
+                <field id="default_currency" translate="label comment" type="text" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Default Currency Override</label>
+                    <comment>Optional ISO currency code (e.g. USD). Leave empty to use store currency.</comment>
+                </field>
+            </group>
+
+            <group id="advanced" translate="label" type="text" sortOrder="60"
+                   showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>Advanced / Premium Integrations</label>
+                <field id="google_content_api" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Enable Google Content API Sync (Premium)</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Premium stub — enables future Google Content API push sync.</comment>
+                </field>
+                <field id="amazon_sp_api" translate="label comment" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Enable Amazon SP-API Sync (Premium)</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Premium stub — enables future Amazon Selling Partner API sync.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

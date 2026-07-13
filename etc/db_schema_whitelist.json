@@ -1,0 +1,101 @@
+{
+    "createswowtech_productfeed_feed": {
+        "column": {
+            "feed_id": true,
+            "name": true,
+            "channel": true,
+            "format": true,
+            "status": true,
+            "store_id": true,
+            "filename": true,
+            "access_mode": true,
+            "access_token": true,
+            "schedule": true,
+            "filters": true,
+            "mappings": true,
+            "custom_template": true,
+            "currency_code": true,
+            "exchange_rate": true,
+            "include_variations": true,
+            "product_count": true,
+            "view_count": true,
+            "error_count": true,
+            "last_generated_at": true,
+            "last_error": true,
+            "file_path": true,
+            "is_ai_optimized": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "CREATESWOWTECH_PRODUCTFEED_FEED_FILENAME": true
+        },
+        "index": {
+            "CREATESWOWTECH_PRODUCTFEED_FEED_STATUS": true,
+            "CREATESWOWTECH_PRODUCTFEED_FEED_CHANNEL": true,
+            "CREATESWOWTECH_PRODUCTFEED_FEED_STORE_ID": true,
+            "CREATESWOWTECH_PRODUCTFEED_FEED_SCHEDULE": true
+        }
+    },
+    "createswowtech_productfeed_mapping": {
+        "column": {
+            "mapping_id": true,
+            "feed_id": true,
+            "channel_field": true,
+            "magento_attribute": true,
+            "static_value": true,
+            "transform": true,
+            "sort_order": true,
+            "is_required": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "CWT_PRODUCTFEED_MAPPING_FEED_ID_FEED_FEED_ID": true
+        },
+        "index": {
+            "CREATESWOWTECH_PRODUCTFEED_MAPPING_FEED_ID": true
+        }
+    },
+    "createswowtech_productfeed_log": {
+        "column": {
+            "log_id": true,
+            "feed_id": true,
+            "level": true,
+            "message": true,
+            "context": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "CWT_PRODUCTFEED_LOG_FEED_ID_FEED_FEED_ID": true
+        },
+        "index": {
+            "CREATESWOWTECH_PRODUCTFEED_LOG_FEED_ID": true,
+            "CREATESWOWTECH_PRODUCTFEED_LOG_LEVEL": true,
+            "CREATESWOWTECH_PRODUCTFEED_LOG_CREATED_AT": true
+        }
+    },
+    "createswowtech_productfeed_analytics": {
+        "column": {
+            "analytics_id": true,
+            "feed_id": true,
+            "total_products": true,
+            "approved": true,
+            "rejected": true,
+            "missing_gtin": true,
+            "missing_image": true,
+            "missing_price": true,
+            "missing_brand": true,
+            "generated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "CWT_PRODUCTFEED_ANALYTICS_FEED_ID_FEED_FEED_ID": true
+        },
+        "index": {
+            "CREATESWOWTECH_PRODUCTFEED_ANALYTICS_FEED_ID": true,
+            "CREATESWOWTECH_PRODUCTFEED_ANALYTICS_GENERATED_AT": true
+        }
+    }
+}

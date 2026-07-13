@@ -1,0 +1,474 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © CreateswowTech. All rights reserved.
+ */
+-->
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">createswowtech_productfeed_feed_form.feed_form_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">Feed Information</item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="back" class="CreateswowTech\ProductFeed\Block\Adminhtml\Feed\Edit\BackButton"/>
+            <button name="delete" class="CreateswowTech\ProductFeed\Block\Adminhtml\Feed\Edit\DeleteButton"/>
+            <button name="generate" class="CreateswowTech\ProductFeed\Block\Adminhtml\Feed\Edit\GenerateButton"/>
+            <button name="save" class="CreateswowTech\ProductFeed\Block\Adminhtml\Feed\Edit\SaveButton"/>
+        </buttons>
+        <namespace>createswowtech_productfeed_feed_form</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>createswowtech_productfeed_feed_form.feed_form_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="feed_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <submitUrl path="createswowtech_productfeed/feed/save"/>
+        </settings>
+        <dataProvider class="CreateswowTech\ProductFeed\Model\Feed\DataProvider"
+                      name="feed_form_data_source">
+            <settings>
+                <requestFieldName>feed_id</requestFieldName>
+                <primaryFieldName>feed_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+
+    <fieldset name="general">
+        <settings>
+            <label translate="true">General</label>
+            <collapsible>true</collapsible>
+            <opened>true</opened>
+        </settings>
+        <field name="feed_id" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <visible>false</visible>
+                <dataScope>feed_id</dataScope>
+            </settings>
+        </field>
+        <field name="name" formElement="input">
+            <settings>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Name</label>
+                <dataScope>name</dataScope>
+            </settings>
+        </field>
+        <field name="channel" formElement="select">
+            <settings>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Channel</label>
+                <dataScope>channel</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="CreateswowTech\ProductFeed\Model\Config\Source\Channel"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="format" formElement="select">
+            <settings>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Format</label>
+                <dataScope>format</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="CreateswowTech\ProductFeed\Model\Config\Source\Format"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="status" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Status</label>
+                <dataScope>status</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="CreateswowTech\ProductFeed\Model\Config\Source\Status"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="store_id" formElement="select">
+            <settings>
+                <dataType>number</dataType>
+                <label translate="true">Store View</label>
+                <dataScope>store_id</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Magento\Store\Model\System\Store"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="schedule" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Schedule</label>
+                <dataScope>schedule</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="CreateswowTech\ProductFeed\Model\Config\Source\Schedule"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="access_mode" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Access Mode</label>
+                <dataScope>access_mode</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="CreateswowTech\ProductFeed\Model\Config\Source\AccessMode"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="access_token" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Access Token</label>
+                <dataScope>access_token</dataScope>
+                <notice translate="true">Leave empty in token mode to auto-generate on save.</notice>
+            </settings>
+        </field>
+        <field name="filename" formElement="input">
+            <settings>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Filename</label>
+                <dataScope>filename</dataScope>
+                <notice translate="true">Public URL path segment, e.g. google_merchant.xml</notice>
+            </settings>
+        </field>
+        <field name="currency_code" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Currency Code</label>
+                <dataScope>currency_code</dataScope>
+            </settings>
+        </field>
+        <field name="exchange_rate" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Exchange Rate</label>
+                <dataScope>exchange_rate</dataScope>
+            </settings>
+        </field>
+        <field name="include_variations" formElement="checkbox">
+            <settings>
+                <dataType>boolean</dataType>
+                <label translate="true">Include Variations</label>
+                <dataScope>include_variations</dataScope>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="is_ai_optimized" formElement="checkbox">
+            <settings>
+                <dataType>boolean</dataType>
+                <label translate="true">AI Optimized</label>
+                <dataScope>is_ai_optimized</dataScope>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+    </fieldset>
+
+    <fieldset name="filters">
+        <settings>
+            <label translate="true">Filters</label>
+            <collapsible>true</collapsible>
+            <opened>false</opened>
+            <dataScope>filter</dataScope>
+        </settings>
+        <field name="stock_status" formElement="select" sortOrder="10">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Stock Status</label>
+                <dataScope>stock_status</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="CreateswowTech\ProductFeed\Model\Config\Source\StockStatus"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="category_ids" formElement="multiselect" sortOrder="20">
+            <settings>
+                <dataType>number</dataType>
+                <label translate="true">Categories</label>
+                <dataScope>category_ids</dataScope>
+                <notice translate="true">Leave empty to include all categories.</notice>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="Magento\Catalog\Ui\Component\Product\Form\Categories\Options"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+        <field name="product_types" formElement="multiselect" sortOrder="30">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Product Types</label>
+                <dataScope>product_types</dataScope>
+                <notice translate="true">Leave empty to include all product types.</notice>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="CreateswowTech\ProductFeed\Model\Config\Source\ProductType"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+        <field name="visibility" formElement="multiselect" sortOrder="40">
+            <settings>
+                <dataType>number</dataType>
+                <label translate="true">Visibility</label>
+                <dataScope>visibility</dataScope>
+                <notice translate="true">Leave empty to include all visibility settings.</notice>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="CreateswowTech\ProductFeed\Model\Config\Source\Visibility"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+        <field name="price_from" formElement="input" sortOrder="50">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Price From</label>
+                <dataScope>price_from</dataScope>
+            </settings>
+        </field>
+        <field name="price_to" formElement="input" sortOrder="60">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Price To</label>
+                <dataScope>price_to</dataScope>
+            </settings>
+        </field>
+        <field name="brand" formElement="textarea" sortOrder="70">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Brand / Manufacturer</label>
+                <dataScope>brand</dataScope>
+                <notice translate="true">One value per line (or comma-separated). Matches the manufacturer attribute.</notice>
+            </settings>
+        </field>
+        <field name="sku_include" formElement="textarea" sortOrder="80">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Include SKUs</label>
+                <dataScope>sku_include</dataScope>
+                <notice translate="true">One SKU per line. Leave empty to include all SKUs.</notice>
+            </settings>
+        </field>
+        <field name="sku_exclude" formElement="textarea" sortOrder="90">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Exclude SKUs</label>
+                <dataScope>sku_exclude</dataScope>
+                <notice translate="true">One SKU per line.</notice>
+            </settings>
+        </field>
+    </fieldset>
+
+    <fieldset name="mappings">
+        <settings>
+            <label translate="true">Attribute Mappings</label>
+            <collapsible>true</collapsible>
+            <opened>false</opened>
+        </settings>
+        <container name="load_defaults_container"
+                   component="CreateswowTech_ProductFeed/js/form/element/load-default-mappings"
+                   template="ui/form/components/button/container"
+                   sortOrder="5">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="buttonClasses" xsi:type="string">action-secondary</item>
+                    <item name="title" xsi:type="string" translate="true">Load Recommended Mappings</item>
+                    <item name="additionalClasses" xsi:type="string">admin__field</item>
+                    <item name="displayAsLink" xsi:type="boolean">false</item>
+                    <item name="elementTmpl" xsi:type="string">ui/form/element/button</item>
+                    <item name="formElement" xsi:type="string">container</item>
+                    <item name="notice" xsi:type="string" translate="true">Loads channel defaults for the selected Channel. Leave the grid empty to use defaults automatically at generation time.</item>
+                    <item name="defaultsUrl" xsi:type="url" path="createswowtech_productfeed/feed/defaultMappings"/>
+                    <item name="mappingsTarget" xsi:type="string">createswowtech_productfeed_feed_form.createswowtech_productfeed_feed_form.mappings.mappings</item>
+                    <item name="channelField" xsi:type="string">createswowtech_productfeed_feed_form.createswowtech_productfeed_feed_form.general.channel</item>
+                </item>
+            </argument>
+        </container>
+        <dynamicRows name="mappings" sortOrder="10">
+            <settings>
+                <addButtonLabel translate="true">Add Mapping</addButtonLabel>
+                <additionalClasses>
+                    <class name="admin__field-wide">true</class>
+                </additionalClasses>
+                <componentType>dynamicRows</componentType>
+                <dndConfig>
+                    <param name="enabled" xsi:type="boolean">true</param>
+                </dndConfig>
+                <label translate="true">Field Mappings</label>
+                <notice translate="true">Map each channel field to a Magento attribute or a static value. Drag rows to change order.</notice>
+            </settings>
+            <container name="record" component="Magento_Ui/js/dynamic-rows/record">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="isTemplate" xsi:type="boolean">true</item>
+                        <item name="is_collection" xsi:type="boolean">true</item>
+                        <item name="componentType" xsi:type="string">container</item>
+                    </item>
+                </argument>
+                <field name="channel_field" formElement="input" sortOrder="10">
+                    <settings>
+                        <dataType>text</dataType>
+                        <label translate="true">Channel Field</label>
+                        <validation>
+                            <rule name="required-entry" xsi:type="boolean">true</rule>
+                        </validation>
+                    </settings>
+                </field>
+                <field name="magento_attribute" formElement="select" sortOrder="20">
+                    <settings>
+                        <dataType>text</dataType>
+                        <label translate="true">Magento Attribute</label>
+                    </settings>
+                    <formElements>
+                        <select>
+                            <settings>
+                                <options class="CreateswowTech\ProductFeed\Model\Config\Source\ProductAttribute"/>
+                            </settings>
+                        </select>
+                    </formElements>
+                </field>
+                <field name="static_value" formElement="input" sortOrder="30">
+                    <settings>
+                        <dataType>text</dataType>
+                        <label translate="true">Static Value</label>
+                    </settings>
+                </field>
+                <field name="transform" formElement="select" sortOrder="40">
+                    <settings>
+                        <dataType>text</dataType>
+                        <label translate="true">Transform</label>
+                    </settings>
+                    <formElements>
+                        <select>
+                            <settings>
+                                <options class="CreateswowTech\ProductFeed\Model\Config\Source\Transform"/>
+                            </settings>
+                        </select>
+                    </formElements>
+                </field>
+                <field name="is_required" formElement="checkbox" sortOrder="50">
+                    <settings>
+                        <dataType>boolean</dataType>
+                        <label translate="true">Required</label>
+                    </settings>
+                    <formElements>
+                        <checkbox>
+                            <settings>
+                                <valueMap>
+                                    <map name="false" xsi:type="string">0</map>
+                                    <map name="true" xsi:type="string">1</map>
+                                </valueMap>
+                                <prefer>toggle</prefer>
+                            </settings>
+                        </checkbox>
+                    </formElements>
+                </field>
+                <field name="sort_order" formElement="input" sortOrder="60">
+                    <settings>
+                        <dataType>text</dataType>
+                        <label translate="true">Sort</label>
+                        <visible>false</visible>
+                    </settings>
+                </field>
+                <actionDelete name="action_delete" sortOrder="70">
+                    <settings>
+                        <dataType>text</dataType>
+                        <label translate="true">Delete</label>
+                        <componentType>actionDelete</componentType>
+                    </settings>
+                </actionDelete>
+            </container>
+        </dynamicRows>
+    </fieldset>
+
+    <fieldset name="custom_template">
+        <settings>
+            <label translate="true">Custom Template</label>
+            <collapsible>true</collapsible>
+            <opened>false</opened>
+        </settings>
+        <field name="custom_template" formElement="textarea">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Custom Template</label>
+                <dataScope>custom_template</dataScope>
+                <notice translate="true">Optional template body for the Custom channel.</notice>
+            </settings>
+        </field>
+    </fieldset>
+</form>

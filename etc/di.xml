@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © CreateswowTech. All rights reserved.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="CreateswowTech\ProductFeed\Api\Data\FeedInterface"
+                type="CreateswowTech\ProductFeed\Model\Feed"/>
+    <preference for="CreateswowTech\ProductFeed\Api\Data\FeedSearchResultsInterface"
+                type="CreateswowTech\ProductFeed\Model\FeedSearchResults"/>
+    <preference for="CreateswowTech\ProductFeed\Api\FeedRepositoryInterface"
+                type="CreateswowTech\ProductFeed\Model\FeedRepository"/>
+    <preference for="CreateswowTech\ProductFeed\Api\FeedGeneratorInterface"
+                type="CreateswowTech\ProductFeed\Model\Generator\FeedGenerator"/>
+    <preference for="CreateswowTech\ProductFeed\Api\PremiumSyncInterface"
+                type="CreateswowTech\ProductFeed\Model\Premium\GoogleContentApiStub"/>
+
+    <virtualType name="CreateswowTech\ProductFeed\Model\Premium\GoogleContentApi"
+                 type="CreateswowTech\ProductFeed\Model\Premium\GoogleContentApiStub"/>
+    <virtualType name="CreateswowTech\ProductFeed\Model\Premium\AmazonSpApi"
+                 type="CreateswowTech\ProductFeed\Model\Premium\AmazonSpApiStub"/>
+
+    <type name="CreateswowTech\ProductFeed\Model\Generator\Format\WriterPool">
+        <arguments>
+            <argument name="writers" xsi:type="array">
+                <item name="xml" xsi:type="object">CreateswowTech\ProductFeed\Model\Generator\Format\XmlWriter</item>
+                <item name="csv" xsi:type="object">CreateswowTech\ProductFeed\Model\Generator\Format\CsvWriter</item>
+                <item name="json" xsi:type="object">CreateswowTech\ProductFeed\Model\Generator\Format\JsonWriter</item>
+                <item name="tsv" xsi:type="object">CreateswowTech\ProductFeed\Model\Generator\Format\TsvWriter</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="createswowtech_productfeed_feed_listing_data_source" xsi:type="string">
+                    CreateswowTech\ProductFeed\Model\ResourceModel\Feed\Grid\Collection
+                </item>
+                <item name="createswowtech_productfeed_log_listing_data_source" xsi:type="string">
+                    CreateswowTech\ProductFeed\Model\ResourceModel\FeedLog\Grid\Collection
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <virtualType name="CreateswowTech\ProductFeed\Model\ResourceModel\Feed\Grid\CollectionFactory"
+                 type="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="createswowtech_productfeed_feed_listing_data_source" xsi:type="string">
+                    CreateswowTech\ProductFeed\Model\ResourceModel\Feed\Grid\Collection
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <type name="CreateswowTech\ProductFeed\Model\Feed\DataProvider">
+        <arguments>
+            <argument name="name" xsi:type="string">feed_form_data_source</argument>
+            <argument name="primaryFieldName" xsi:type="string">feed_id</argument>
+            <argument name="requestFieldName" xsi:type="string">feed_id</argument>
+        </arguments>
+    </type>
+</config>

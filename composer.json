@@ -1,0 +1,48 @@
+{
+    "name": "createswowtech/module-product-feed",
+    "description": "Universal Product Feed Manager for Magento 2 — generate, optimize, and sync product feeds for Google, Meta, Bing, Amazon, TikTok, Pinterest, Snapchat, ChatGPT Shopping, and custom XML/CSV/JSON channels.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
+    ],
+    "authors": [
+        {
+            "name": "CreateswowTech",
+            "email": "info@createswowtech.com",
+            "homepage": "https://www.createswowtech.com"
+        }
+    ],
+    "keywords": [
+        "magento2",
+        "product-feed",
+        "google-merchant",
+        "facebook-catalog",
+        "shopping-feed",
+        "chatgpt-shopping"
+    ],
+    "require": {
+        "php": "^8.1|^8.2|^8.3|^8.4",
+        "magento/framework": ">=103.0.0",
+        "magento/module-backend": "*",
+        "magento/module-catalog": "*",
+        "magento/module-catalog-inventory": "*",
+        "magento/module-store": "*",
+        "magento/module-directory": "*",
+        "magento/module-configurable-product": "*",
+        "magento/module-bundle": "*",
+        "magento/module-grouped-product": "*",
+        "magento/module-ui": "*",
+        "magento/module-cron": "*",
+        "magento/module-config": "*"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "CreateswowTech\\ProductFeed\\": ""
+        }
+    }
+}

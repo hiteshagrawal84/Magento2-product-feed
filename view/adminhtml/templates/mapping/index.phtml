@@ -1,0 +1,64 @@
+<?php
+/**
+ * Copyright © CreateswowTech. All rights reserved.
+ *
+ * @var \CreateswowTech\ProductFeed\Block\Adminhtml\Mapping\Index $block
+ */
+?>
+<div class="cwt-productfeed-mapping"
+     data-mage-init='{"CreateswowTech_ProductFeed/js/mapping":{
+         "fieldsUrl":"<?= $block->escapeJs($block->getFieldsUrl()) ?>",
+         "formKey":"<?= $block->escapeJs($block->getFormKey()) ?>"
+     }}'>
+    <div class="cwt-panel">
+        <h1><?= $block->escapeHtml(__('Attribute Mapping Helper')) ?></h1>
+        <p><?= $block->escapeHtml(__('Select a channel to preview recommended field mappings. On the feed edit form, use Attribute Mappings → Load Recommended Mappings to apply these defaults with dropdowns (no JSON required).')) ?></p>
+
+        <div class="admin__field">
+            <label class="admin__field-label" for="cwt-mapping-channel">
+                <span><?= $block->escapeHtml(__('Channel')) ?></span>
+            </label>
+            <div class="admin__field-control">
+                <select id="cwt-mapping-channel" class="admin__control-select">
+                    <?php foreach ($block->getChannelOptions() as $option): ?>
+                        <option value="<?= $block->escapeHtmlAttr((string)$option['value']) ?>">
+                            <?= $block->escapeHtml((string)$option['label']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+                <button type="button" id="cwt-mapping-load" class="action-default scalable">
+                    <?= $block->escapeHtml(__('Load Fields')) ?>
+                </button>
+            </div>
+        </div>
+
+        <div id="cwt-mapping-status" class="cwt-mapping-status"></div>
+
+        <table class="data-grid cwt-table" id="cwt-mapping-table">
+            <thead>
+            <tr>
+                <th><?= $block->escapeHtml(__('Channel Field')) ?></th>
+                <th><?= $block->escapeHtml(__('Label')) ?></th>
+                <th><?= $block->escapeHtml(__('Suggested Attribute')) ?></th>
+                <th><?= $block->escapeHtml(__('Required')) ?></th>
+                <th><?= $block->escapeHtml(__('Transform')) ?></th>
+                <th><?= $block->escapeHtml(__('Static Value')) ?></th>
+            </tr>
+            </thead>
+            <tbody id="cwt-mapping-tbody">
+            <tr>
+                <td colspan="6"><?= $block->escapeHtml(__('Select a channel and click Load Fields.')) ?></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="cwt-mapping-json-wrap">
+            <label for="cwt-mapping-json"><strong><?= $block->escapeHtml(__('Technical Preview (JSON)')) ?></strong></label>
+            <textarea id="cwt-mapping-json" class="admin__control-textarea" rows="12" readonly></textarea>
+            <button type="button" id="cwt-mapping-copy" class="action-default">
+                <?= $block->escapeHtml(__('Copy JSON')) ?>
+            </button>
+            <p class="note"><?= $block->escapeHtml(__('Prefer the feed form Attribute Mappings grid for day-to-day edits.')) ?></p>
+        </div>
+    </div>
+</div>

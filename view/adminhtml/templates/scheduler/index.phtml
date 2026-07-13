@@ -1,0 +1,61 @@
+<?php
+/**
+ * Copyright © CreateswowTech. All rights reserved.
+ *
+ * @var \CreateswowTech\ProductFeed\Block\Adminhtml\Scheduler\Index $block
+ */
+$feeds = $block->getScheduledFeeds();
+$active = $block->getActiveScheduledFeeds();
+?>
+<div class="cwt-productfeed-scheduler">
+    <div class="cwt-panel">
+        <h1><?= $block->escapeHtml(__('Feed Scheduler')) ?></h1>
+        <p><?= $block->escapeHtml(__('Feeds with a non-manual schedule are processed by cron (see crontab.xml).')) ?></p>
+
+        <div class="cwt-stat-grid cwt-stat-grid-2">
+            <div class="cwt-stat-card cwt-stat-scheduled">
+                <div class="cwt-stat-value"><?= count($feeds) ?></div>
+                <div class="cwt-stat-label"><?= $block->escapeHtml(__('Scheduled Feeds')) ?></div>
+            </div>
+            <div class="cwt-stat-card cwt-stat-active">
+                <div class="cwt-stat-value"><?= count($active) ?></div>
+                <div class="cwt-stat-label"><?= $block->escapeHtml(__('Active Scheduled')) ?></div>
+            </div>
+        </div>
+
+        <?php if (!$feeds): ?>
+            <p><?= $block->escapeHtml(__('No scheduled feeds found. Edit a feed and choose Hourly, Daily, Weekly, or Every 6 Hours.')) ?></p>
+        <?php else: ?>
+            <table class="data-grid cwt-table">
+                <thead>
+                <tr>
+                    <th><?= $block->escapeHtml(__('ID')) ?></th>
+                    <th><?= $block->escapeHtml(__('Name')) ?></th>
+                    <th><?= $block->escapeHtml(__('Channel')) ?></th>
+                    <th><?= $block->escapeHtml(__('Schedule')) ?></th>
+                    <th><?= $block->escapeHtml(__('Status')) ?></th>
+                    <th><?= $block->escapeHtml(__('Last Generated')) ?></th>
+                    <th><?= $block->escapeHtml(__('Actions')) ?></th>
+                </tr>
+                </thead>
+                <tbody>
+                <?php foreach ($feeds as $feed): ?>
+                    <tr>
+                        <td><?= (int)$feed->getFeedId() ?></td>
+                        <td><?= $block->escapeHtml((string)$feed->getName()) ?></td>
+                        <td><?= $block->escapeHtml((string)$feed->getChannel()) ?></td>
+                        <td><?= $block->escapeHtml((string)$feed->getSchedule()) ?></td>
+                        <td><?= $block->escapeHtml((string)$feed->getStatus()) ?></td>
+                        <td><?= $block->escapeHtml((string)($feed->getLastGeneratedAt() ?: '—')) ?></td>
+                        <td>
+                            <a href="<?= $block->escapeUrl($block->getUrl('createswowtech_productfeed/feed/edit', ['feed_id' => $feed->getFeedId()])) ?>">
+                                <?= $block->escapeHtml(__('Edit')) ?>
+                            </a>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php endif; ?>
+    </div>
+</div>

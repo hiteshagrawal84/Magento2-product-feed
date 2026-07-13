@@ -1,0 +1,74 @@
+<?php
+/**
+ * Copyright © CreateswowTech. All rights reserved.
+ *
+ * @var \CreateswowTech\ProductFeed\Block\Adminhtml\Ai\Index $block
+ */
+?>
+<div class="cwt-productfeed-ai">
+    <div class="cwt-panel">
+        <h1><?= $block->escapeHtml(__('AI Product Feed Optimization')) ?></h1>
+        <p><?= $block->escapeHtml(__('Use OpenAI to optimize product titles, descriptions, and keywords for shopping channels.')) ?></p>
+
+        <div class="cwt-stat-grid cwt-stat-grid-3">
+            <div class="cwt-stat-card <?= $block->isAiEnabled() ? 'cwt-stat-active' : 'cwt-stat-errors' ?>">
+                <div class="cwt-stat-label"><?= $block->escapeHtml(__('AI Status')) ?></div>
+                <div class="cwt-stat-value cwt-stat-value-sm">
+                    <?= $block->escapeHtml($block->isAiEnabled() ? __('Enabled') : __('Disabled')) ?>
+                </div>
+            </div>
+            <div class="cwt-stat-card">
+                <div class="cwt-stat-label"><?= $block->escapeHtml(__('Model')) ?></div>
+                <div class="cwt-stat-value cwt-stat-value-sm"><?= $block->escapeHtml($block->getAiModel()) ?></div>
+            </div>
+            <div class="cwt-stat-card <?= $block->hasApiKey() ? 'cwt-stat-active' : 'cwt-stat-errors' ?>">
+                <div class="cwt-stat-label"><?= $block->escapeHtml(__('API Key')) ?></div>
+                <div class="cwt-stat-value cwt-stat-value-sm">
+                    <?= $block->escapeHtml($block->hasApiKey() ? __('Configured') : __('Missing')) ?>
+                </div>
+            </div>
+        </div>
+
+        <p>
+            <a class="action-default primary" href="<?= $block->escapeUrl($block->getConfigUrl()) ?>">
+                <?= $block->escapeHtml(__('Open AI Configuration')) ?>
+            </a>
+        </p>
+    </div>
+
+    <div class="cwt-panel">
+        <h2><?= $block->escapeHtml(__('Optimize Feed Products')) ?></h2>
+        <p><?= $block->escapeHtml(__('Runs AI optimization on a sample of catalog products for the selected feed channel.')) ?></p>
+
+        <form method="post" action="<?= $block->escapeUrl($block->getOptimizeUrl()) ?>">
+            <input type="hidden" name="form_key" value="<?= $block->escapeHtmlAttr($block->getFormKey()) ?>"/>
+            <div class="admin__field">
+                <label class="admin__field-label" for="cwt-ai-feed">
+                    <span><?= $block->escapeHtml(__('Feed')) ?></span>
+                </label>
+                <div class="admin__field-control">
+                    <select name="feed_id" id="cwt-ai-feed" class="admin__control-select" required>
+                        <option value=""><?= $block->escapeHtml(__('-- Select Feed --')) ?></option>
+                        <?php foreach ($block->getFeeds() as $feed): ?>
+                            <option value="<?= (int)$feed->getFeedId() ?>">
+                                <?= $block->escapeHtml(sprintf('#%d — %s (%s)', $feed->getFeedId(), $feed->getName(), $feed->getChannel())) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+            </div>
+            <div class="admin__field">
+                <label class="admin__field-label" for="cwt-ai-limit">
+                    <span><?= $block->escapeHtml(__('Product Limit')) ?></span>
+                </label>
+                <div class="admin__field-control">
+                    <input type="number" name="limit" id="cwt-ai-limit" class="admin__control-text"
+                           value="10" min="1" max="50"/>
+                </div>
+            </div>
+            <button type="submit" class="action-default primary" <?= $block->isAiEnabled() ? '' : 'disabled' ?>>
+                <?= $block->escapeHtml(__('Optimize Selected Feed')) ?>
+            </button>
+        </form>
+    </div>
+</div>

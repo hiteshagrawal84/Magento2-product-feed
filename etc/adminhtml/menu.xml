@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © CreateswowTech. All rights reserved.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="CreateswowTech_ProductFeed::productfeed"
+             title="Product Feed Manager"
+             module="CreateswowTech_ProductFeed"
+             sortOrder="60"
+             parent="Magento_Backend::marketing"
+             resource="CreateswowTech_ProductFeed::productfeed"/>
+
+        <add id="CreateswowTech_ProductFeed::dashboard"
+             title="Dashboard"
+             module="CreateswowTech_ProductFeed"
+             sortOrder="10"
+             parent="CreateswowTech_ProductFeed::productfeed"
+             action="createswowtech_productfeed/dashboard/index"
+             resource="CreateswowTech_ProductFeed::dashboard"/>
+
+        <add id="CreateswowTech_ProductFeed::feeds"
+             title="Feeds"
+             module="CreateswowTech_ProductFeed"
+             sortOrder="20"
+             parent="CreateswowTech_ProductFeed::productfeed"
+             action="createswowtech_productfeed/feed/index"
+             resource="CreateswowTech_ProductFeed::feeds"/>
+
+        <add id="CreateswowTech_ProductFeed::feeds_create"
+             title="Create Feed"
+             module="CreateswowTech_ProductFeed"
+             sortOrder="30"
+             parent="CreateswowTech_ProductFeed::productfeed"
+             action="createswowtech_productfeed/feed/new"
+             resource="CreateswowTech_ProductFeed::feeds_save"/>
+
+        <add id="CreateswowTech_ProductFeed::mapping"
+             title="Attribute Mapping"
+             module="CreateswowTech_ProductFeed"
+             sortOrder="40"
+             parent="CreateswowTech_ProductFeed::productfeed"
+             action="createswowtech_productfeed/mapping/index"
+             resource="CreateswowTech_ProductFeed::mapping"/>
+
+        <add id="CreateswowTech_ProductFeed::ai"
+             title="AI Settings"
+             module="CreateswowTech_ProductFeed"
+             sortOrder="50"
+             parent="CreateswowTech_ProductFeed::productfeed"
+             action="createswowtech_productfeed/ai/index"
+             resource="CreateswowTech_ProductFeed::ai"/>
+
+        <add id="CreateswowTech_ProductFeed::scheduler"
+             title="Scheduler"
+             module="CreateswowTech_ProductFeed"
+             sortOrder="60"
+             parent="CreateswowTech_ProductFeed::productfeed"
+             action="createswowtech_productfeed/scheduler/index"
+             resource="CreateswowTech_ProductFeed::scheduler"/>
+
+        <add id="CreateswowTech_ProductFeed::logs"
+             title="Logs"
+             module="CreateswowTech_ProductFeed"
+             sortOrder="70"
+             parent="CreateswowTech_ProductFeed::productfeed"
+             action="createswowtech_productfeed/log/index"
+             resource="CreateswowTech_ProductFeed::logs"/>
+
+        <add id="CreateswowTech_ProductFeed::analytics"
+             title="Analytics"
+             module="CreateswowTech_ProductFeed"
+             sortOrder="80"
+             parent="CreateswowTech_ProductFeed::productfeed"
+             action="createswowtech_productfeed/analytics/index"
+             resource="CreateswowTech_ProductFeed::analytics"/>
+
+        <add id="CreateswowTech_ProductFeed::config"
+             title="Configuration"
+             module="CreateswowTech_ProductFeed"
+             sortOrder="90"
+             parent="CreateswowTech_ProductFeed::productfeed"
+             action="adminhtml/system_config/edit/section/createswowtech_productfeed"
+             resource="CreateswowTech_ProductFeed::config"/>
+    </menu>
+</config>

@@ -1,0 +1,166 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © CreateswowTech. All rights reserved.
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="createswowtech_productfeed_feed" resource="default" engine="innodb"
+           comment="Product Feed Definitions">
+        <column xsi:type="int" name="feed_id" unsigned="true" nullable="false" identity="true"
+                comment="Feed ID"/>
+        <column xsi:type="varchar" name="name" nullable="false" length="255" comment="Feed Name"/>
+        <column xsi:type="varchar" name="channel" nullable="false" length="64" comment="Channel Code"/>
+        <column xsi:type="varchar" name="format" nullable="false" length="16" default="xml"
+                comment="Output Format"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="32" default="inactive"
+                comment="Feed Status"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0"
+                comment="Store ID"/>
+        <column xsi:type="varchar" name="filename" nullable="false" length="255" comment="Feed Filename"/>
+        <column xsi:type="varchar" name="access_mode" nullable="false" length="16" default="public"
+                comment="Access Mode"/>
+        <column xsi:type="varchar" name="access_token" nullable="true" length="255"
+                comment="Access Token"/>
+        <column xsi:type="varchar" name="schedule" nullable="false" length="32" default="manual"
+                comment="Generation Schedule"/>
+        <column xsi:type="mediumtext" name="filters" nullable="true" comment="Product Filters JSON"/>
+        <column xsi:type="mediumtext" name="mappings" nullable="true" comment="Attribute Mappings JSON"/>
+        <column xsi:type="mediumtext" name="custom_template" nullable="true" comment="Custom Template"/>
+        <column xsi:type="varchar" name="currency_code" nullable="true" length="3"
+                comment="Currency Code"/>
+        <column xsi:type="decimal" name="exchange_rate" scale="6" precision="12" unsigned="false"
+                nullable="true" default="1.000000" comment="Exchange Rate"/>
+        <column xsi:type="smallint" name="include_variations" unsigned="true" nullable="false"
+                default="1" comment="Include Variations"/>
+        <column xsi:type="int" name="product_count" unsigned="true" nullable="false" default="0"
+                comment="Product Count"/>
+        <column xsi:type="int" name="view_count" unsigned="true" nullable="false" default="0"
+                comment="View Count"/>
+        <column xsi:type="int" name="error_count" unsigned="true" nullable="false" default="0"
+                comment="Error Count"/>
+        <column xsi:type="timestamp" name="last_generated_at" on_update="false" nullable="true"
+                comment="Last Generated At"/>
+        <column xsi:type="text" name="last_error" nullable="true" comment="Last Error Message"/>
+        <column xsi:type="varchar" name="file_path" nullable="true" length="512" comment="File Path"/>
+        <column xsi:type="smallint" name="is_ai_optimized" unsigned="true" nullable="false"
+                default="0" comment="Is AI Optimized"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="feed_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="CREATESWOWTECH_PRODUCTFEED_FEED_FILENAME">
+            <column name="filename"/>
+        </constraint>
+        <index referenceId="CREATESWOWTECH_PRODUCTFEED_FEED_STATUS" indexType="btree">
+            <column name="status"/>
+        </index>
+        <index referenceId="CREATESWOWTECH_PRODUCTFEED_FEED_CHANNEL" indexType="btree">
+            <column name="channel"/>
+        </index>
+        <index referenceId="CREATESWOWTECH_PRODUCTFEED_FEED_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+        <index referenceId="CREATESWOWTECH_PRODUCTFEED_FEED_SCHEDULE" indexType="btree">
+            <column name="schedule"/>
+        </index>
+    </table>
+
+    <table name="createswowtech_productfeed_mapping" resource="default" engine="innodb"
+           comment="Product Feed Attribute Mappings">
+        <column xsi:type="int" name="mapping_id" unsigned="true" nullable="false" identity="true"
+                comment="Mapping ID"/>
+        <column xsi:type="int" name="feed_id" unsigned="true" nullable="false" comment="Feed ID"/>
+        <column xsi:type="varchar" name="channel_field" nullable="false" length="128"
+                comment="Channel Field"/>
+        <column xsi:type="varchar" name="magento_attribute" nullable="true" length="255"
+                comment="Magento Attribute"/>
+        <column xsi:type="varchar" name="static_value" nullable="true" length="512"
+                comment="Static Value"/>
+        <column xsi:type="varchar" name="transform" nullable="true" length="64"
+                comment="Transform Rule"/>
+        <column xsi:type="int" name="sort_order" unsigned="true" nullable="false" default="0"
+                comment="Sort Order"/>
+        <column xsi:type="smallint" name="is_required" unsigned="true" nullable="false" default="0"
+                comment="Is Required"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="mapping_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="CWT_PRODUCTFEED_MAPPING_FEED_ID_FEED_FEED_ID"
+                    table="createswowtech_productfeed_mapping" column="feed_id"
+                    referenceTable="createswowtech_productfeed_feed" referenceColumn="feed_id"
+                    onDelete="CASCADE"/>
+        <index referenceId="CREATESWOWTECH_PRODUCTFEED_MAPPING_FEED_ID" indexType="btree">
+            <column name="feed_id"/>
+        </index>
+    </table>
+
+    <table name="createswowtech_productfeed_log" resource="default" engine="innodb"
+           comment="Product Feed Generation Logs">
+        <column xsi:type="int" name="log_id" unsigned="true" nullable="false" identity="true"
+                comment="Log ID"/>
+        <column xsi:type="int" name="feed_id" unsigned="true" nullable="false" comment="Feed ID"/>
+        <column xsi:type="varchar" name="level" nullable="false" length="16" default="info"
+                comment="Log Level"/>
+        <column xsi:type="text" name="message" nullable="false" comment="Log Message"/>
+        <column xsi:type="text" name="context" nullable="true" comment="Context JSON"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="log_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="CWT_PRODUCTFEED_LOG_FEED_ID_FEED_FEED_ID"
+                    table="createswowtech_productfeed_log" column="feed_id"
+                    referenceTable="createswowtech_productfeed_feed" referenceColumn="feed_id"
+                    onDelete="CASCADE"/>
+        <index referenceId="CREATESWOWTECH_PRODUCTFEED_LOG_FEED_ID" indexType="btree">
+            <column name="feed_id"/>
+        </index>
+        <index referenceId="CREATESWOWTECH_PRODUCTFEED_LOG_LEVEL" indexType="btree">
+            <column name="level"/>
+        </index>
+        <index referenceId="CREATESWOWTECH_PRODUCTFEED_LOG_CREATED_AT" indexType="btree">
+            <column name="created_at"/>
+        </index>
+    </table>
+
+    <table name="createswowtech_productfeed_analytics" resource="default" engine="innodb"
+           comment="Product Feed Analytics Snapshots">
+        <column xsi:type="int" name="analytics_id" unsigned="true" nullable="false" identity="true"
+                comment="Analytics ID"/>
+        <column xsi:type="int" name="feed_id" unsigned="true" nullable="false" comment="Feed ID"/>
+        <column xsi:type="int" name="total_products" unsigned="true" nullable="false" default="0"
+                comment="Total Products"/>
+        <column xsi:type="int" name="approved" unsigned="true" nullable="false" default="0"
+                comment="Approved Products"/>
+        <column xsi:type="int" name="rejected" unsigned="true" nullable="false" default="0"
+                comment="Rejected Products"/>
+        <column xsi:type="int" name="missing_gtin" unsigned="true" nullable="false" default="0"
+                comment="Missing GTIN Count"/>
+        <column xsi:type="int" name="missing_image" unsigned="true" nullable="false" default="0"
+                comment="Missing Image Count"/>
+        <column xsi:type="int" name="missing_price" unsigned="true" nullable="false" default="0"
+                comment="Missing Price Count"/>
+        <column xsi:type="int" name="missing_brand" unsigned="true" nullable="false" default="0"
+                comment="Missing Brand Count"/>
+        <column xsi:type="timestamp" name="generated_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Generated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="analytics_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="CWT_PRODUCTFEED_ANALYTICS_FEED_ID_FEED_FEED_ID"
+                    table="createswowtech_productfeed_analytics" column="feed_id"
+                    referenceTable="createswowtech_productfeed_feed" referenceColumn="feed_id"
+                    onDelete="CASCADE"/>
+        <index referenceId="CREATESWOWTECH_PRODUCTFEED_ANALYTICS_FEED_ID" indexType="btree">
+            <column name="feed_id"/>
+        </index>
+        <index referenceId="CREATESWOWTECH_PRODUCTFEED_ANALYTICS_GENERATED_AT" indexType="btree">
+            <column name="generated_at"/>
+        </index>
+    </table>
+</schema>

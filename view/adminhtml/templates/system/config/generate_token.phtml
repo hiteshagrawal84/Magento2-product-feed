@@ -1,0 +1,9 @@
+<?php
+/**
+ * @var \CreateswowTech\ProductFeed\Block\Adminhtml\System\Config\GenerateToken $block
+ */
+?>
+<div id="cwt_generate_token_btn_wrap">
+    <?= /* @noEscape */ $block->getButtonHtml() ?>
+</div>
+<p class="note"><?= $block->escapeHtml(__('Generates a random sample token you can paste into a feed\'s Access Token field.')) ?></p>

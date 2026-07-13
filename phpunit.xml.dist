@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * PHPUnit configuration for CreateswowTech_ProductFeed unit tests.
+ * Copyright © CreateswowTech. All rights reserved.
+ */
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd"
+         bootstrap="Test/Unit/bootstrap.php"
+         colors="true"
+         cacheDirectory=".phpunit.cache"
+         beStrictAboutTestsThatDoNotTestAnything="true"
+         failOnWarning="true"
+         failOnRisky="true">
+    <testsuites>
+        <testsuite name="CreateswowTech_ProductFeed_Unit">
+            <directory>Test/Unit</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory suffix=".php">Api</directory>
+            <directory suffix=".php">Model</directory>
+            <directory suffix=".php">Cron</directory>
+            <directory suffix=".php">Controller</directory>
+        </include>
+        <exclude>
+            <directory>Test</directory>
+        </exclude>
+    </source>
+    <php>
+        <ini name="display_errors" value="1"/>
+        <ini name="error_reporting" value="-1"/>
+        <const name="TESTS_MAGENTO_MODE" value="developer"/>
+    </php>
+</phpunit>
